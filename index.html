@@ -125,23 +125,29 @@ h1, h2, h3, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 40
 .layers li > * { transition: opacity .4s ease; }
 .running .layers li:not(.on) > * { opacity: .35; }
 
-/* ---------- work ---------- */
-.jobs { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
-.job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: .75rem clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 2px solid var(--ink); }
-.job .when { font-weight: 700; font-size: 1.125rem; }
-.job h3 { font-size: clamp(1.5rem, 2.8vw, 2.5rem); }
-.job .at { margin-top: .6rem; color: var(--muted); font-size: 1.0625rem; }
-.job .at a, .plain a { color: var(--link); font-weight: 600; }
-.job ul.did { margin-top: 1.2rem; display: grid; gap: .75rem; max-width: 46rem; }
-.stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1.6rem; max-width: 46rem; }
-.stores > div { background: #F3EFFA; border-radius: 16px; padding: 1.1rem 1.25rem 1.25rem; }
+/* ---------- work: one panel per job, the current one first and widest ---------- */
+.jobs { margin-top: clamp(2rem, 4.5vw, 3.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.75rem); }
+.job { background: var(--c); color: var(--t); border-radius: 28px; overflow: hidden; padding: clamp(1.5rem, 2.8vw, 2.75rem); display: flex; flex-direction: column; gap: clamp(1.25rem, 2vw, 2rem); }
+.job.now { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(1.75rem, 3.4vw, 3.25rem); }
+.job h3 { font-size: clamp(1.875rem, 3vw, 3rem); }
+.job.now h3 { font-size: clamp(2.125rem, 3.9vw, 4rem); }
+.job h3 a { text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .2s ease; }
+.job h3 a:hover { text-decoration-color: currentColor; }
+.job .role { margin-top: .7rem; font-weight: 700; font-size: 1.125rem; color: var(--a); }
+.job ul { margin-top: 1.1rem; display: grid; gap: .6rem; max-width: 36rem; }
+.job .pict .art { max-width: 44rem; margin-inline: auto; }
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; max-width: 36rem; }
+.stores > div { background: rgba(255, 255, 255, .1); border-radius: 16px; padding: 1rem 1.2rem 1.1rem; }
 .stores strong { display: block; font: 400 1.3125rem "Young Serif", Georgia, serif; }
-.stores span { display: block; color: var(--muted); font-size: .9688rem; }
-.stores p { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-top: .6rem; }
-.stores a { color: var(--link); font-weight: 700; padding-block: .3rem; }
-.plain li + li { margin-top: 1rem; }
-.plain { max-width: 46rem; }
-.plain span { color: var(--muted); }
+.stores span { display: block; font-size: .9688rem; opacity: .85; }
+.stores p { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .5rem; }
+.stores a { font-weight: 700; color: var(--a); padding-block: .3rem; }
+.before { margin-top: clamp(2.5rem, 5vw, 4rem); font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.past { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 2.5vw, 2.5rem); }
+.past b { display: block; font-weight: 700; font-size: 1.125rem; }
+.past span { display: block; color: var(--muted); font-size: .9688rem; margin-top: .15rem; }
+.past a { color: var(--link); }
+.past p { margin-top: .5rem; }
 
 /* ---------- smaller things ---------- */
 #more { background: #F3EFFA; }
@@ -188,6 +194,9 @@ h1, h2, h3, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 40
 @media (max-width: 959px) {
   .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+  .jobs, .job.now { grid-template-columns: minmax(0, 1fr); }
+  .job { border-radius: 22px; }
+  .past { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .layers { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .layers li { padding: 0 0 0 3.25rem; }
   .track .rail { left: 13px; right: auto; top: 0; bottom: 0; height: auto; width: 4px; }
@@ -205,7 +214,8 @@ h1, h2, h3, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 40
   .bar ul { width: 100%; justify-content: space-between; }
   .hero h1 { font-size: 17.5vw; }
   .scene { margin-inline: -8px; }
-  .job, .two, .repos { grid-template-columns: minmax(0, 1fr); }
+  .two, .repos, .past { grid-template-columns: minmax(0, 1fr); }
+  .stores { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 }
 
 /* ---------- motion ---------- */
@@ -289,59 +299,54 @@ h1, h2, h3, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 40
   <div class="wrap">
     <h2>Where I have worked</h2>
     <div class="jobs">
-      <article class="job">
-        <p class="when">2026 to now</p>
-        <div>
-          <h3>Flutter Developer</h3>
-          <p class="at"><a href="https://zad-technology.com" target="_blank" rel="noopener">ZAD Technology</a>, full-time</p>
-          <ul class="did">
-            <li>Develop a teaching platform with one app for teachers and one for students, on Android, iOS and Windows.</li>
-            <li>Shipped attendance and behaviour tracking tied to live classes, practice screens and interactive score breakdowns, with BLoC and Clean Architecture on REST APIs and Firebase.</li>
-            <li>Cover features with unit tests, publish the store releases, and deliver in Scrum sprints through reviewed pull requests.</li>
+      <article class="job now" style="--c:#1C1033;--t:#fff;--a:#FFC02E">
+        <div class="text">
+          <h3><a href="https://zad-technology.com" target="_blank" rel="noopener">ZAD Technology</a></h3>
+          <p class="role">Software Engineer, 2026 to now</p>
+          <ul>
+            <li>Build a teaching platform for Android, iOS and Windows, with one app for teachers and one for students.</li>
+            <li>Shipped live-class attendance, practice screens and score breakdowns with Flutter, BLoC and Firebase.</li>
+            <li>Test each feature and publish the store releases.</li>
           </ul>
           <div class="stores">
-            <div><strong>i-Assistant</strong><span>For teachers</span><p><a href="https://apps.apple.com/us/app/i-assistant/id6642672780" target="_blank" rel="noopener" aria-label="i-Assistant on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zad.theAssistant" target="_blank" rel="noopener" aria-label="i-Assistant on Google Play">Google Play</a></p></div>
+            <div><strong style="white-space:nowrap">i-Assistant</strong><span>For teachers</span><p><a href="https://apps.apple.com/us/app/i-assistant/id6642672780" target="_blank" rel="noopener" aria-label="i-Assistant on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zad.theAssistant" target="_blank" rel="noopener" aria-label="i-Assistant on Google Play">Google Play</a></p></div>
             <div><strong>Smart Minds</strong><span>For students</span><p><a href="https://apps.apple.com/us/app/smart-minds/id6642673794" target="_blank" rel="noopener" aria-label="Smart Minds on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zad.smartMinds" target="_blank" rel="noopener" aria-label="Smart Minds on Google Play">Google Play</a></p></div>
           </div>
         </div>
+        <div class="pict"><!--art:w_zad--><svg class="art t9" viewBox="0 0 760 540" role="img" aria-label="Drawing: three students answer on their phones and the teacher's tablet fills with scores"><ellipse cx="380" cy="520" rx="350" ry="18" fill="#120923" /><rect x="150" y="20" width="460" height="300" rx="28" fill="#4A3A6E" /><rect x="166" y="36" width="428" height="268" rx="16" fill="#fff" /><rect x="166" y="36" width="428" height="50" rx="16" fill="#FFC02E" /><rect x="166" y="66" width="428" height="20" rx="0" fill="#FFC02E" /><rect x="188" y="54" width="120" height="14" rx="7" fill="#1C1033" /><circle cx="556" cy="61" r="8" fill="#E8483A" class="blink"/><text x="540" y="68" font-size="19" fill="#1C1033" text-anchor="end" >Live</text><circle cx="262" cy="190" r="56" fill="none" stroke="#E9E3F3" stroke-width="22"/><path d="M262 134A56 56 0 1 1 206 190" fill="none" stroke="#17A35B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw slow" style="--i:2.4s"/><g class="pop" style="--i:4.6s;"><text x="262" y="202" font-size="32" fill="#1C1033" text-anchor="middle" >75%</text></g><rect x="356" y="200" width="30" height="76" rx="8" fill="#3B28A8" class="bar" style="--i:0s"/><rect x="400" y="164" width="30" height="112" rx="8" fill="#F0532D" class="bar" style="--i:0.27s"/><rect x="444" y="218" width="30" height="58" rx="8" fill="#FFC02E" class="bar" style="--i:0.54s"/><rect x="488" y="180" width="30" height="96" rx="8" fill="#17A35B" class="bar" style="--i:0.81s"/><rect x="532" y="150" width="30" height="126" rx="8" fill="#3B28A8" class="bar" style="--i:1.08s"/><rect x="350" y="282" width="214" height="5" rx="2.5" fill="#D9D3E6" /><path d="M52 520c0-64 30-96 78-96s78 32 78 96z" fill="#F0532D" /><circle cx="130" cy="378" r="38" fill="#F2C49B" /><path d="M90 376c-4-50 84-54 80 0-14-18-30-22-42-22s-28 6-38 22z" fill="#3A2418" /><circle cx="117" cy="384" r="4" fill="#1C1033" /><circle cx="143" cy="384" r="4" fill="#1C1033" /><path d="M121 396q9 8 18 0" fill="none" stroke="#1C1033" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="92" y="428" width="76" height="100" rx="14" fill="#1C1033" /><rect x="99" y="435" width="62" height="86" rx="9" fill="#fff" /><rect x="107" y="444" width="46" height="8" rx="4" fill="#C9C2D6" /><rect x="107" y="460" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="107" y="479" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="107" y="498" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="107" y="479" width="46" height="13" rx="6.5" fill="#17A35B" class="pop" style="--i:0.5s"/><g opacity="0"><circle cx="0" cy="0" r="15" fill="#17A35B" /><path d="M-6 0l4 5l8-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.100;0.211;1" keyPoints="0;0;1;1" path="M130 424C130 350 300 400 300 300"/><animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="0;0.097;0.100;0.201;0.211;1" values="0;0;1;1;0;0"/></g><path d="M302 520c0-64 30-96 78-96s78 32 78 96z" fill="#2F9E6E" /><circle cx="380" cy="378" r="38" fill="#C98A5E" /><path d="M338 410c-12-82 96-82 84 0-6-30-16-42-42-42s-36 12-42 42z" fill="#17101F" /><circle cx="367" cy="384" r="4" fill="#1C1033" /><circle cx="393" cy="384" r="4" fill="#1C1033" /><path d="M371 396q9 8 18 0" fill="none" stroke="#1C1033" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="342" y="428" width="76" height="100" rx="14" fill="#1C1033" /><rect x="349" y="435" width="62" height="86" rx="9" fill="#fff" /><rect x="357" y="444" width="46" height="8" rx="4" fill="#C9C2D6" /><rect x="357" y="460" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="357" y="479" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="357" y="498" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="357" y="460" width="46" height="13" rx="6.5" fill="#17A35B" class="pop" style="--i:1.05s"/><g opacity="0"><circle cx="0" cy="0" r="15" fill="#17A35B" /><path d="M-6 0l4 5l8-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.161;0.272;1" keyPoints="0;0;1;1" path="M380 424C380 350 380 400 380 300"/><animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="0;0.158;0.161;0.262;0.272;1" values="0;0;1;1;0;0"/></g><path d="M552 520c0-64 30-96 78-96s78 32 78 96z" fill="#5A8BF0" /><circle cx="630" cy="378" r="38" fill="#E8B088" /><path d="M590 372c0-46 80-46 80 0l-12-8-14 6-14-8-14 8-14-6z" fill="#6B3F22" /><circle cx="617" cy="384" r="4" fill="#1C1033" /><circle cx="643" cy="384" r="4" fill="#1C1033" /><path d="M621 396q9 8 18 0" fill="none" stroke="#1C1033" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="592" y="428" width="76" height="100" rx="14" fill="#1C1033" /><rect x="599" y="435" width="62" height="86" rx="9" fill="#fff" /><rect x="607" y="444" width="46" height="8" rx="4" fill="#C9C2D6" /><rect x="607" y="460" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="607" y="479" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="607" y="498" width="46" height="13" rx="6.5" fill="#E9E3F3" /><rect x="607" y="498" width="46" height="13" rx="6.5" fill="#17A35B" class="pop" style="--i:1.6s"/><g opacity="0"><circle cx="0" cy="0" r="15" fill="#17A35B" /><path d="M-6 0l4 5l8-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.222;0.333;1" keyPoints="0;0;1;1" path="M630 424C630 350 460 400 460 300"/><animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="0;0.219;0.222;0.323;0.333;1" values="0;0;1;1;0;0"/></g><g transform="translate(650 92)"><g class="pop" style="--i:5.2s;"><path d="M0-22l6.500 13.200 14.600 2.100-10.500 10.300 2.500 14.500L0 11.200l-13.100 6.900 2.500-14.500L-21.100-6.700l14.600-2.100z" fill="#FFC02E" /></g></g><g transform="translate(700 150) scale(.7)"><g class="pop" style="--i:5.5s;"><path d="M0-22l6.500 13.200 14.600 2.100-10.500 10.300 2.500 14.500L0 11.200l-13.100 6.900 2.500-14.500L-21.100-6.700l14.600-2.100z" fill="#FFC02E" /></g></g><g transform="translate(92 120) scale(.8)"><g class="pop" style="--i:5.8s;"><path d="M0-22l6.500 13.200 14.600 2.100-10.500 10.300 2.500 14.500L0 11.200l-13.100 6.900 2.500-14.500L-21.100-6.700l14.600-2.100z" fill="#FFC02E" /></g></g></svg><!--/art--></div>
       </article>
-      <article class="job">
-        <p class="when">2024 to 2026</p>
-        <div>
-          <h3>Software Developer</h3>
-          <p class="at"><a href="https://nurishpro.com" target="_blank" rel="noopener">Nurish Pro</a>, remote. Backend, Flutter and DevOps</p>
-          <ul class="did">
-            <li>Led backend development of Spring Boot microservices, designing the REST APIs and database schemas behind a Flutter app and an Angular web platform, tested with JUnit and Cucumber.</li>
-            <li>Integrated Stripe Connect payments with webhooks, and Google, iCloud and Outlook calendars.</li>
-            <li>Took over the infrastructure: CI/CD pipelines, Kubernetes clusters on DigitalOcean, Prometheus alerts to Slack and email, and Grafana dashboards for every service.</li>
+      <article class="job" style="--c:#CDEB8B;--t:#1F3A12;--a:#2F5A12">
+        <div class="pict"><!--art:w_nurish--><svg class="art t9" viewBox="0 0 640 380" role="img" aria-label="Drawing: a calendar and a payment card connect to a group of services; one fails, an alert is sent, and it recovers"><ellipse cx="320" cy="360" rx="270" ry="14" fill="#AFD06A" /><path d="M150 200C190 200 190 214 226 214" fill="none" stroke="#1F3A12" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M490 200C450 200 450 214 414 214" fill="none" stroke="#1F3A12" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><g><rect x="-9" y="-9" width="18" height="18" rx="5" fill="#F0532D" /><animateMotion dur="2.1s" begin="-0s" repeatCount="indefinite" path="M150 200C190 200 190 214 226 214"/></g><g><rect x="-9" y="-9" width="18" height="18" rx="5" fill="#2F7DE1" /><animateMotion dur="2.1s" begin="-0.9s" repeatCount="indefinite" path="M490 200C450 200 450 214 414 214"/></g><rect x="220" y="120" width="200" height="232" rx="22" fill="#1F3A12" /><rect x="236" y="136" width="168" height="66" rx="12" fill="#2E5220" /><path d="M248 186l22-18 22 10 24-30 22 20 22-12 30 8" fill="none" stroke="#FFC02E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw slow" style="--i:.3s"/><rect x="236" y="214" width="168" height="36" rx="9" fill="#9FDB6B" /><circle cx="254" cy="232" r="6" fill="#1F3A12" class="blink" style="--i:0s"/><circle cx="272" cy="232" r="6" fill="#4E8A2C" /><rect x="326" y="223" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="339" y="223" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="352" y="223" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="365" y="223" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="378" y="223" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="236" y="258" width="168" height="36" rx="9" fill="#9FDB6B" /><circle cx="254" cy="276" r="6" fill="#1F3A12" class="blink" style="--i:0.41s"/><circle cx="272" cy="276" r="6" fill="#4E8A2C" /><rect x="326" y="267" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="339" y="267" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="352" y="267" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="365" y="267" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="378" y="267" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="236" y="302" width="168" height="36" rx="9" fill="#9FDB6B" /><circle cx="254" cy="320" r="6" fill="#1F3A12" class="blink" style="--i:0.82s"/><circle cx="272" cy="320" r="6" fill="#4E8A2C" /><rect x="326" y="311" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="339" y="311" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="352" y="311" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="365" y="311" width="6" height="18" rx="3" fill="#4E8A2C" /><rect x="378" y="311" width="6" height="18" rx="3" fill="#4E8A2C" /><g class="pop short" style="--i:2.6s;"><rect x="236" y="258" width="168" height="36" rx="9" fill="#E8483A" /><path d="M320 267v9M320 285v.5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(300 34)"><g class="pop short" style="--i:3.1s;"><rect x="0" y="0" width="188" height="58" rx="17" fill="#fff" /><path d="M40 54l-4 22 28-22z" fill="#fff" /><circle cx="32" cy="29" r="15" fill="#E8483A" /><path d="M32 21v9M32 37v.4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="58" y="37" font-size="22" fill="#1F3A12" text-anchor="start" >Alert sent</text></g></g><g transform="translate(26 136) rotate(-5)"><g><rect x="0" y="0" width="128" height="130" rx="16" fill="#fff" /><rect x="0" y="0" width="128" height="38" rx="16" fill="#F0532D" /><rect x="0" y="22" width="128" height="16" rx="0" fill="#F0532D" /><rect x="28" y="-10" width="9" height="24" rx="4.5" fill="#1F3A12" /><rect x="91" y="-10" width="9" height="24" rx="4.5" fill="#1F3A12" /><rect x="14" y="50" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="41" y="50" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="68" y="50" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="95" y="50" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="14" y="75" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="41" y="75" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="68" y="75" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="95" y="75" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="14" y="100" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="41" y="100" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="68" y="100" width="19" height="17" rx="5" fill="#E6EEDB" /><rect x="95" y="100" width="19" height="17" rx="5" fill="#E6EEDB" /></g></g><g transform="translate(134 244)"><g class="pop" style="--i:1s;"><circle cx="0" cy="0" r="21" fill="#17A35B" /><path d="M-9 0l6 7l12-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(474 156) rotate(5)"><g><rect x="0" y="0" width="148" height="96" rx="14" fill="#2F7DE1" /><rect x="0" y="20" width="148" height="18" rx="0" fill="#1F3A12" /><rect x="14" y="54" width="34" height="24" rx="6" fill="#FFC02E" /><rect x="62" y="60" width="70" height="9" rx="4.5" fill="#BBD7FA" /><rect x="62" y="76" width="44" height="7" rx="3.5" fill="#BBD7FA" /></g></g><g transform="translate(580 258)"><g class="drop" style="--i:4.8s;"><circle cx="0" cy="0" r="24" fill="#FFC02E" /><circle cx="0" cy="0" r="17" fill="#F5A800" /><text x="0" y="9" font-size="26" fill="#fff" text-anchor="middle" >$</text></g></g></svg><!--/art--></div>
+        <div class="text">
+          <h3><a href="https://nurishpro.com" target="_blank" rel="noopener">Nurish Pro</a></h3>
+          <p class="role">Software Engineer, 2024 to 2026, remote</p>
+          <ul>
+            <li>Led the Spring Boot services behind a Flutter app and an Angular web platform.</li>
+            <li>Connected Stripe payments and Google, iCloud and Outlook calendars.</li>
+            <li>Ran the Kubernetes clusters, release pipelines and monitoring for every service.</li>
           </ul>
         </div>
       </article>
-      <article class="job">
-        <p class="when">2025 to 2026</p>
-        <div>
-          <h3>Software Developer</h3>
-          <p class="at">Military service, full-time</p>
-          <ul class="did">
-            <li>Built a soldier management system alone, in Python and PyQt5, for computers with no internet access.</li>
-            <li>It covers duty scheduling, leave, records and transfers, and generates every official document automatically.</li>
+      <article class="job" style="--c:#EBDCBB;--t:#2E3218;--a:#59622F">
+        <div class="pict"><!--art:w_army--><svg class="art t9" viewBox="0 0 640 380" role="img" aria-label="Drawing: an offline computer lists records while a printer produces the documents"><rect x="0" y="330" width="640" height="18" rx="9" fill="#B99F6B" /><rect x="60" y="348" width="22" height="32" rx="0" fill="#B99F6B" /><rect x="558" y="348" width="22" height="32" rx="0" fill="#B99F6B" /><rect x="64" y="70" width="300" height="214" rx="22" fill="#59622F" /><rect x="84" y="90" width="260" height="164" rx="12" fill="#22301B" /><circle cx="214" cy="269" r="6" fill="#C6D08A" /><rect x="184" y="284" width="60" height="26" rx="0" fill="#3C4220" /><rect x="134" y="308" width="160" height="22" rx="8" fill="#3C4220" /><circle cx="112" cy="112" r="11" fill="#C6D08A" /><path d="M134 112h96" fill="none" stroke="#7E8F57" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--i:0.2s"/><g class="pop" style="--i:0.6s;"><rect x="270" y="101" width="56" height="22" rx="11" fill="#17A35B" /></g><circle cx="112" cy="148" r="11" fill="#E8A860" /><path d="M134 148h78" fill="none" stroke="#7E8F57" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--i:0.55s"/><g class="pop" style="--i:0.95s;"><rect x="270" y="137" width="56" height="22" rx="11" fill="#17A35B" /></g><circle cx="112" cy="184" r="11" fill="#C6D08A" /><path d="M134 184h104" fill="none" stroke="#7E8F57" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--i:0.9s"/><g class="pop" style="--i:1.3s;"><rect x="270" y="173" width="56" height="22" rx="11" fill="#F2A52B" /></g><circle cx="112" cy="220" r="11" fill="#E8A860" /><path d="M134 220h88" fill="none" stroke="#7E8F57" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--i:1.25s"/><g class="pop" style="--i:1.65s;"><rect x="270" y="209" width="56" height="22" rx="11" fill="#17A35B" /></g><path d="M188 40a40 40 0 0 1 52 0M199 52a24 24 0 0 1 30 0" fill="none" stroke="#3C4220" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="214" cy="63" r="5" fill="#3C4220" /><path d="M186 66L242 22" fill="none" stroke="#D3281A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="424" y="120" width="136" height="60" rx="8" fill="#fff" /><rect x="398" y="168" width="188" height="84" rx="16" fill="#59622F" /><rect x="420" y="238" width="144" height="12" rx="6" fill="#22301B" /><circle cx="560" cy="190" r="6" fill="#9FDB6B" class="blink"/><rect x="418" y="184" width="60" height="10" rx="5" fill="#3C4220" /><rect x="386" y="318" width="212" height="14" rx="7" fill="#3C4220" /><clipPath id="slot"><rect x="400" y="244" width="184" height="84"/></clipPath><g clip-path="url(#slot)"><g class="print" style="--i:1.2s;"><rect x="436" y="244" width="112" height="96" rx="5" fill="#fff" /><rect x="450" y="256" width="46" height="9" rx="4.5" fill="#3C4220" /><rect x="450" y="273" width="84" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="285" width="70" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="297" width="84" height="6" rx="3" fill="#D8CDB4" /><circle cx="530" cy="262" r="9" fill="#D3281A" /></g><g class="print" style="--i:3.1s;"><rect x="436" y="244" width="112" height="96" rx="5" fill="#fff" /><rect x="450" y="256" width="46" height="9" rx="4.5" fill="#3C4220" /><rect x="450" y="273" width="84" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="285" width="70" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="297" width="84" height="6" rx="3" fill="#D8CDB4" /><circle cx="530" cy="262" r="9" fill="#2F7DE1" /></g><g class="print" style="--i:5s;"><rect x="436" y="244" width="112" height="96" rx="5" fill="#fff" /><rect x="450" y="256" width="46" height="9" rx="4.5" fill="#3C4220" /><rect x="450" y="273" width="84" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="285" width="70" height="6" rx="3" fill="#D8CDB4" /><rect x="450" y="297" width="84" height="6" rx="3" fill="#D8CDB4" /><circle cx="530" cy="262" r="9" fill="#D3281A" /></g></g></svg><!--/art--></div>
+        <div class="text">
+          <h3>Military service</h3>
+          <p class="role">Software Engineer, 2025 to 2026</p>
+          <ul>
+            <li>Built a soldier management system alone, in Python and PyQt5, for computers with no internet.</li>
+            <li>It covers duty schedules, leave, records and transfers, and prints every official document.</li>
             <li>Designed for staff with little computer experience.</li>
           </ul>
         </div>
       </article>
-      <article class="job">
-        <p class="when">2023 to 2025</p>
-        <div>
-          <h3>Teaching, research and internships</h3>
-          <ul class="did plain">
-            <li>Teaching Assistant for Programming II at <a href="https://alexu.edu.eg/" target="_blank" rel="noopener">Alexandria University</a>, leading weekly object-oriented programming tutorials. <span>2024 to 2025</span></li>
-            <li>Programming Instructor with the Digital Egypt Cubs Initiative, teaching grades 7 to 12. <span>2024</span></li>
-            <li>Back-end Developer Intern at Inova: Ruby on Rails training, then tasks on client projects. <span>2024</span></li>
-            <li>Research Assistant Intern at the <a href="https://srtacity.sci.eg/en" target="_blank" rel="noopener">City of Scientific Research and Technological Applications</a>, studying Arabic language processing and contributing to a paper. <span>2023</span></li>
-          </ul>
-        </div>
-      </article>
     </div>
+    <h3 class="before">Before that</h3>
+    <ul class="past">
+      <li><b>Teaching Assistant</b><span><a href="https://alexu.edu.eg/" target="_blank" rel="noopener">Alexandria University</a>, 2024 to 2025</span><p>Weekly tutorials in object-oriented programming.</p></li>
+      <li><b>Programming Instructor</b><span>Digital Egypt Cubs Initiative, 2024</span><p>Programming basics for grades 7 to 12.</p></li>
+      <li><b>Back-end Developer Intern</b><span>Inova, 2024</span><p>Ruby on Rails training, then client projects.</p></li>
+      <li><b>Research Intern</b><span><a href="https://srtacity.sci.eg/en" target="_blank" rel="noopener">City of Scientific Research</a>, 2023</span><p>Arabic language processing, and part of a paper.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -587,6 +592,7 @@ h1, h2, h3, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 40
     if (c.contains('disc')) return drop('0 -270px');
     if (c.contains('drop')) return drop('0 -190px');
     if (c.contains('post')) { i = [1.3, 2.8, 4.3][+c[1].slice(1)]; return drop('0 -300px'); }
+    if (c.contains('print')) return [[0, { translate: '0 -100px' }], [i, { translate: '0 -100px' }], [i + 1.1, { translate: '0 0' }, OUT], [end, { translate: '0 0' }, IN], [out, { translate: '0 100px' }], [out + .01, { translate: '0 -100px' }], [T, { translate: '0 -100px' }]];
     if (c.contains('stamp')) return [[0, { scale: 2.4, opacity: 0 }], [i, { scale: 2.4, opacity: 0 }, IN], [i + .2, { scale: .92, opacity: 1 }], [i + .32, { scale: 1, opacity: 1 }], [end, { scale: 1, opacity: 1 }], [out, { scale: 1, opacity: 0 }], [T, { scale: 2.4, opacity: 0 }]];
     if (c.contains('fall')) { var k = +c[1].slice(1), a = .6 + k * 1.15, to = (122 - k * 81) + 'px 358px', up = (122 - k * 81) / 2 + 'px -50px'; return [[0, { translate: '0 0', scale: 1, opacity: 1 }], [a, { translate: '0 0', scale: 1, opacity: 1 }, OUT], [a + .25, { translate: up, scale: 1, opacity: 1 }, IN], [a + .75, { translate: to, scale: .95, opacity: 1 }], [a + .78, { translate: to, scale: .95, opacity: 0 }], [end, { translate: '0 0', scale: 0, opacity: 0 }], [end + .02, { translate: '0 0', scale: 0, opacity: 1 }, OUT], [T - .2, { translate: '0 0', scale: 1, opacity: 1 }], [T, { translate: '0 0', scale: 1, opacity: 1 }]]; }
     if (c.contains('lid')) return [[0, { translate: '40px -240px', rotate: '9deg', opacity: 0 }], [4.9, { translate: '40px -240px', rotate: '9deg', opacity: 0 }, OUT], [5.2, { translate: '20px -170px', rotate: '6deg', opacity: 1 }, IN], [5.75, { translate: '0 0', rotate: '0deg', opacity: 1 }, OUT], [5.9, { translate: '0 -10px', rotate: '0deg', opacity: 1 }, IN], [6.05, { translate: '0 0', rotate: '0deg', opacity: 1 }], [end, { translate: '0 0', rotate: '0deg', opacity: 1 }], [out, { translate: '40px -200px', rotate: '9deg', opacity: 0 }], [T, { translate: '40px -240px', rotate: '9deg', opacity: 0 }]];
