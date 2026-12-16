@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdelrahman Elsayed, Software Engineer</title>
+<meta name="description" content="Abdelrahman Elsayed is a software engineer in Alexandria, Egypt. He builds Flutter apps, the Spring Boot services behind them and the infrastructure they run on.">
+<link rel="canonical" href="https://abdelrahmanelsayed2024.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdelrahman Elsayed, Software Engineer">
+<meta property="og:description" content="Flutter apps, the services behind them and the infrastructure they run on.">
+<meta property="og:url" content="https://abdelrahmanelsayed2024.github.io/">
+<meta property="og:image" content="https://abdelrahmanelsayed2024.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFC02E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFC02E'/%3E%3Cpath d='M16 6 25 26h-5l-1.7-4h-4.6L12 26H7z' fill='%231C1033'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Concept: the projects are the material. Each one takes over the screen in its own app's colours,
+   as a sheet sliding over the last. Around them: one marigold, one violet ink, one variable typeface
+   whose width does the expressive work. */
+:root {
+  --marigold: #FFC02E;
+  --ink: #1C1033;
+  --paper: #FFFFFF;
+  --muted: #5E5570;
+  --line: #E2DCEC;
+  --link: #3B28A8;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --gutter: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Archivo, "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-stretch: 118%; font-weight: 800; letter-spacing: -.025em; line-height: 1; text-wrap: balance; }
+.wrap { padding-inline: var(--gutter); max-width: 1500px; margin-inline: auto; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 30; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 8px; }
+.skip:focus { top: 1rem; }
+
+/* ---------- bar: takes the colour of the sheet beneath it ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 20; background: var(--bar, var(--marigold)); color: var(--bar-ink, var(--ink)); transition: background-color .45s ease, color .45s ease; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 3.75rem; }
+.bar .name { font-weight: 800; font-stretch: 112%; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.bar ul { display: flex; gap: clamp(1rem, 2.4vw, 2rem); }
+.bar li a { text-decoration: none; font-weight: 500; font-size: .9688rem; padding-block: .4rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--ease); }
+.bar li a:hover, .bar li a[aria-current] { background-size: 100% 2px; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .6rem 1.35rem; border-radius: 12px; border: 2px solid currentColor; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; background: transparent; transition: background-color .2s ease, color .2s ease, transform .2s var(--ease); }
+.btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn:active { transform: scale(.97); }
+.btn.solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.solid:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.part .btn.solid:hover { background: var(--marigold); color: var(--ink); border-color: var(--ink); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; background: var(--marigold); overflow: hidden; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: 3.75rem; }
+.hero h1 { font-size: clamp(3rem, 9.1vw, 9.4rem); line-height: .9; letter-spacing: -.045em; font-weight: 850; font-stretch: 125%; padding-top: clamp(1.5rem, 4.5vh, 3.5rem); white-space: nowrap; }
+.hero h1 span { display: block; transform-origin: 0 100%; }
+.hero .below { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); height: 100%; }
+.hero .say { padding-block: clamp(1.5rem, 4.5vh, 3rem) 2.5rem; }
+.hero .say p { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; max-width: 31rem; }
+.hero .say p + p { margin-top: .9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.wall { position: relative; min-height: 400px; }
+.wall .dev { position: absolute; }
+.wall .w1 { width: 74%; right: -4%; top: 16%; }
+.wall .p1 { width: 23%; left: 2%;  top: 24%; }
+.wall .p2 { width: 23%; left: 28%; top: 8%; }
+.wall .p3 { width: 23%; left: 54%; top: 30%; }
+.wall .p4 { width: 23%; left: 80%; top: 14%; }
+
+/* ---------- devices ---------- */
+.phone { display: block; border-radius: clamp(16px, 2vw, 30px); border: clamp(4px, .5vw, 7px) solid #120A22; background: #120A22; overflow: hidden; box-shadow: 0 24px 50px -18px rgba(10, 4, 25, .5); }
+.phone img { width: 100%; border-radius: clamp(12px, 1.5vw, 23px); }
+.window { display: block; border-radius: 12px; overflow: hidden; background: #120A22; padding-top: 22px; position: relative; box-shadow: 0 28px 60px -22px rgba(10, 4, 25, .55); }
+.window::before { content: ""; position: absolute; left: 10px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #FF6B5E; box-shadow: 14px 0 #FFC02E, 28px 0 #4CC38A; }
+.window img { width: 100%; }
+button.shot { padding: 0; border-width: 0; cursor: zoom-in; width: 100%; text-align: left; transition: transform .45s var(--ease); }
+button.shot.phone { border-width: clamp(4px, .5vw, 7px); }
+button.shot.window { padding-top: 22px; }
+button.shot:hover { transform: translateY(-10px); z-index: 5; }
+button.shot:focus-visible { outline-color: #fff; outline-width: 4px; }
+
+/* ---------- section frame ---------- */
+.part { padding-block: clamp(4.5rem, 10vw, 8.5rem); background: var(--paper); position: relative; }
+.part h2 { font-size: clamp(2.25rem, 5.4vw, 5rem); max-width: 16ch; }
+.part .sub { margin-top: 1.1rem; color: var(--muted); max-width: 40rem; font-size: 1.125rem; }
+.index { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.index a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem 1rem; border-radius: 10px; background: var(--c); color: var(--t); text-decoration: none; font-weight: 600; font-size: .9688rem; transition: transform .25s var(--ease); }
+.index a:hover { transform: translateY(-4px); }
+#projects .part { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* ---------- project sheets ---------- */
+.anchor { display: block; height: 0; scroll-margin-top: -4.5rem; }
+.sheet { position: relative; background: var(--c); color: var(--t); overflow: hidden; border-radius: 28px 28px 0 0; }
+.sheet > .wrap { display: grid; gap: 2.25rem; padding-block: 5.5rem 3.5rem; }
+.sheet h3 { font-size: clamp(2.125rem, 3.5vw, 3.5rem); overflow-wrap: break-word; }
+.sheet .mine { margin-top: 1rem; font-weight: 700; color: var(--a); }
+.sheet .what { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; }
+.sheet .made { margin-top: 1rem; font-size: .9688rem; opacity: .85; max-width: 34rem; }
+.sheet .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.sheet .btn:hover { background: var(--t); color: var(--c); border-color: var(--t); }
+.media { position: relative; }
+.note { font-size: .875rem; opacity: .85; margin-top: 1rem; }
+
+.m-taq { aspect-ratio: 10 / 8; }
+.m-taq > * { position: absolute; }
+.m-taq .reg { width: 38%; right: 0; top: 0; transform: rotate(5deg); background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 40px -18px rgba(10,4,25,.5); }
+.m-taq .reg:hover { transform: rotate(2deg) translateY(-10px); }
+.m-taq .win { width: 84%; left: 0; top: 18%; }
+.m-taq .ph { width: 21%; right: 7%; bottom: 0; }
+.fan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 1.4vw, 1.4rem); align-items: start; }
+.fan > :nth-child(1) { margin-top: 14%; } .fan > :nth-child(2) { margin-top: 0; } .fan > :nth-child(3) { margin-top: 22%; } .fan > :nth-child(4) { margin-top: 8%; }
+.solo { max-width: 20rem; margin-inline: auto; width: min(64%, 20rem); }
+.m-rumor { max-width: 40rem; margin-inline: auto; width: 100%; }
+
+/* code change */
+.diff { background: #0F0720; border-radius: 16px; padding: clamp(1rem, 2.4vw, 2rem); font: 500 clamp(.75rem, 1.05vw, 1rem)/1.7 ui-monospace, "Cascadia Code", Consolas, monospace; overflow: hidden; }
+.diff p { color: #B9ABD9; margin-bottom: .6rem; font-family: Archivo, sans-serif; font-size: 1rem; }
+.diff p:not(:first-child) { margin-top: 1.75rem; }
+.diff code { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; padding: .45rem .9rem; border-radius: 8px; }
+.diff del, .diff ins { display: block; border-radius: 8px; }
+.diff del { text-decoration: none; background: rgba(255, 107, 94, .2); color: #FFC4BD; }
+.diff ins { text-decoration: none; background: rgba(76, 195, 138, .22); color: #BFF3D9; margin-top: .4rem; }
+
+/* ---------- stack ---------- */
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; }
+.run output { font-weight: 600; min-height: 1.6em; }
+.track { position: relative; margin-top: 3.25rem; }
+.track .rail { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.track .rail i { position: absolute; inset: 0; background: var(--marigold); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform .8s var(--ease); }
+.layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); position: relative; }
+.layers li { padding-top: 3.25rem; position: relative; }
+.layers li::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); border: 4px solid var(--line); transition: background-color .3s ease, border-color .3s ease, transform .5s var(--ease); }
+.layers li.on::before { background: var(--marigold); border-color: var(--ink); transform: scale(1.18); }
+.layers h3 { font-size: clamp(1.625rem, 2.6vw, 2.5rem); }
+.layers .do { margin-top: .8rem; }
+.layers .made { margin-top: .8rem; color: var(--muted); font-size: .9688rem; }
+.layers li > * { transition: opacity .4s ease; }
+.running .layers li:not(.on) > * { opacity: .35; }
+
+/* ---------- work ---------- */
+.jobs { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: .75rem clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 2px solid var(--ink); }
+.job .when { font-weight: 700; font-size: 1.125rem; }
+.job h3 { font-size: clamp(1.5rem, 2.8vw, 2.5rem); }
+.job .at { margin-top: .6rem; color: var(--muted); font-size: 1.0625rem; }
+.job .at a, .plain a { color: var(--link); font-weight: 600; }
+.job ul.did { margin-top: 1.2rem; display: grid; gap: .75rem; max-width: 46rem; }
+.stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1.6rem; max-width: 46rem; }
+.stores > div { background: #F3EFFA; border-radius: 16px; padding: 1.1rem 1.25rem 1.25rem; }
+.stores strong { display: block; font-size: 1.1875rem; font-stretch: 112%; }
+.stores span { display: block; color: var(--muted); font-size: .9688rem; }
+.stores p { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-top: .6rem; }
+.stores a { color: var(--link); font-weight: 700; padding-block: .3rem; }
+.plain li + li { margin-top: 1rem; }
+.plain { max-width: 46rem; }
+.plain span { color: var(--muted); }
+
+/* ---------- smaller things ---------- */
+#github { background: #F3EFFA; }
+.repos { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2.25rem); }
+.repos a { text-decoration: none; display: block; }
+.repos .pic { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--c, #ddd); display: block; }
+.repos .pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform .7s var(--ease); }
+.repos a:hover .pic img { transform: scale(1.06); }
+.repos .pic.tall { padding: 8% 30% 0; }
+.repos .pic.tall img { height: auto; border-radius: 12px 12px 0 0; }
+.repos .pic pre { margin: 0; padding: 1.1rem 1.25rem; height: 100%; color: #E9F7EC; font: 500 clamp(.6875rem, .95vw, .875rem)/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; transition: transform .7s var(--ease); }
+.repos a:hover .pic pre { transform: translateY(-14%); }
+.repos h3 { font-size: 1.375rem; margin-top: 1.1rem; }
+.repos a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+.repos p { margin-top: .5rem; }
+.repos .made { color: var(--muted); font-size: .9375rem; }
+.more { margin-top: 2.75rem; }
+.more a { color: var(--link); font-weight: 700; }
+
+/* ---------- background ---------- */
+.two { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 7vw, 7rem); }
+.two h3 { font-size: 1.625rem; margin-bottom: 1rem; }
+.two h3:not(:first-child) { margin-top: 3rem; }
+.two li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; padding-block: .85rem; border-top: 1px solid var(--line); align-items: baseline; }
+.two li > :first-child { font-weight: 600; }
+.two small { grid-column: 1 / -1; color: var(--muted); font-size: .9688rem; }
+.two .place { font-weight: 800; font-stretch: 118%; }
+.two dt { font-weight: 600; margin-top: .9rem; }
+.two dd { color: var(--muted); }
+
+/* ---------- contact ---------- */
+.contact { background: var(--marigold); padding-block: clamp(5rem, 10vw, 8rem) 2rem; min-height: 100svh; display: grid; }
+.contact > .wrap { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.contact h2 { font-size: clamp(2.5rem, 7.4vw, 7.5rem); letter-spacing: -.04em; line-height: .93; max-width: 13ch; }
+.contact .mail { display: inline-block; margin-top: clamp(2rem, 4vw, 3rem); font-size: clamp(1.125rem, 3.1vw, 2.75rem); font-weight: 700; font-stretch: 100%; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: none; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 3px no-repeat; padding-bottom: .2em; transition: font-stretch .45s var(--ease), background-size .45s var(--ease); }
+.contact .mail:hover { font-stretch: 112%; background-size: 100% 8px; }
+.contact .fine { width: 100%; margin-top: auto; padding-top: 3.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .9688rem; }
+
+/* ---------- enlarged picture ---------- */
+dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; overflow: hidden; }
+dialog[open] { display: grid; place-items: center; }
+dialog::backdrop { background: rgba(18, 8, 38, .9); }
+dialog img { max-width: 92vw; max-height: 84dvh; width: auto; height: auto; border-radius: 12px; background: #fff; }
+dialog form { position: absolute; top: 1rem; right: 1rem; margin: 0; }
+dialog .btn { color: #fff; background: var(--ink); }
+dialog .btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
+::view-transition-group(shot) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .75, .2, 1); }
+
+/* ---------- wide screens: sheets stack ---------- */
+@media (min-width: 960px) {
+  .sheet > .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-block: 5rem 2.5rem; min-height: 100svh; }
+}
+@media (min-width: 960px) and (min-height: 660px) {
+  .sheet { position: sticky; top: 0; }
+  .m-taq { max-height: calc(100svh - 9rem); margin-inline: auto; width: min(100%, calc((100svh - 9rem) * 1.25)); }
+  .fan { width: min(100%, calc((100svh - 11rem) * 1.72)); margin-inline: auto; }
+  .solo { width: min(60%, calc((100svh - 9rem) * .488)); }
+  .m-rumor { width: min(100%, calc((100svh - 11rem) * 1.08)); }
+}
+@media (max-width: 959px) {
+  .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layers { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .layers li { padding: 0 0 0 3.25rem; }
+  .track .rail { left: 13px; right: auto; top: 0; bottom: 0; height: auto; width: 4px; }
+  .track .rail i { transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+  .hero { min-height: 0; }
+  .hero .below { grid-template-columns: minmax(0, 1fr); }
+  .hero .say { padding-bottom: 0; }
+  .wall { min-height: 0; height: 74vw; max-height: 560px; }
+  .anchor { scroll-margin-top: -.5rem; }
+  .sheet { border-radius: 22px 22px 0 0; margin-top: -22px; }
+  .anchor + .sheet.first { margin-top: 0; }
+  .sheet > .wrap { padding-block: 3.5rem 5rem; }
+}
+@media (max-width: 680px) {
+  .bar .name { display: none; }
+  .bar .wrap { justify-content: center; }
+  .bar ul { width: 100%; justify-content: space-between; }
+  .hero h1 { font-size: 15.6vw; line-height: .92; }
+  .hero h1 b { display: block; font-weight: inherit; }
+  .wall { height: 88vw; margin-inline: -6px; }
+  .wall .w1 { display: none; }
+  .wall .p1 { width: 36%; left: 0; top: 12%; } .wall .p2 { width: 36%; left: 32%; top: 2%; } .wall .p3 { width: 36%; left: 64%; top: 16%; } .wall .p4 { display: none; }
+  .fan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .fan > :nth-child(n) { margin-top: 0; } .fan > :nth-child(even) { margin-top: 18%; }
+  .job, .two, .repos { grid-template-columns: minmax(0, 1fr); }
+}
+.hero h1 b { font-weight: inherit; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: stretch 1.15s var(--ease) both; }
+  .hero h1 span:nth-child(2) { animation-delay: .14s; }
+  @keyframes stretch { from { font-stretch: 62%; font-weight: 400; opacity: 0; } 25% { opacity: 1; } to { font-stretch: 125%; font-weight: 850; } }
+  .hero .say { animation: show .8s .55s ease both; }
+  @keyframes show { from { opacity: 0; } }
+  .wall .dev { animation: rise 1.15s var(--ease) both; }
+  .wall .p2 { animation-delay: .3s; } .wall .p1 { animation-delay: .42s; } .wall .p3 { animation-delay: .54s; } .wall .p4 { animation-delay: .66s; } .wall .w1 { animation-delay: .18s; }
+  @keyframes rise { from { transform: translateY(115%); } }
+  .wall .in { translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px + var(--s, 0) * var(--d) * -1px); display: block; transition: translate .25s ease-out; }
+
+  /* pictures assemble as their sheet slides in */
+  @supports (animation-timeline: view()) {
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes drift { from { translate: var(--fx, 0) var(--fy, 0); rotate: var(--fr, 0deg); } }
+  }
+
+  /* things that draw once, when first seen */
+  .js .diff del { background-size: 100% 100%; transition: opacity .5s .9s ease; }
+  .js .diff ins { clip-path: inset(0 100% 0 0); transition: clip-path .9s .7s var(--ease); }
+  .js .seen .diff ins { clip-path: inset(0 0 0 0); }
+  .js .diff ins.late { transition-delay: 1.5s; }
+  .js .seen .diff del { opacity: .6; }
+  .js .box { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s .5s var(--ease); }
+  .js .box.b2 { transition-delay: 1s; }
+  .js .seen .box { stroke-dashoffset: 0; }
+  .js .tag { opacity: 0; transition: opacity .3s 1.1s; } .js .tag.b2 { transition-delay: 1.6s; } .js .tag.b3 { transition-delay: 2.1s; }
+  .js .seen .tag { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Abdelrahman Elsayed</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" data-bar="#FFC02E" data-bar-ink="#1C1033">
+  <div class="wrap" style="width:100%"><h1 aria-label="From the screen to the server."><span><b>From the </b><b>screen</b></span><span><b>to the </b><b>server.</b></span></h1></div>
+  <div class="wrap below" style="width:100%">
+    <div class="say">
+      <p>I'm Abdelrahman Elsayed, a software engineer in Alexandria, Egypt.</p>
+      <p>I build Flutter apps for Android, iOS and Windows, the Spring Boot services behind them, and the Kubernetes setup that keeps them running.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:abdelrahman.elsayed2024@gmail.com">Email me</a>
+        <a class="btn" href="#projects">See the projects</a>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="dev w1"><span class="in" style="--d:6"><span class="window"><img src="images/taqyeem-desktop.webp" width="1600" height="867" alt=""></span></span></div>
+      <div class="dev p1"><span class="in" style="--d:16"><span class="phone"><img src="images/kickoff-player.webp" width="540" height="1108" alt=""></span></span></div>
+      <div class="dev p2"><span class="in" style="--d:26"><span class="phone"><img src="images/taqyeem-phone.webp" width="540" height="1161" alt=""></span></span></div>
+      <div class="dev p3"><span class="in" style="--d:12"><span class="phone"><img src="images/inventory.webp" width="540" height="1108" alt=""></span></span></div>
+      <div class="dev p4"><span class="in" style="--d:20"><span class="phone"><img src="images/task-manager.webp" width="540" height="1108" alt=""></span></span></div>
+    </div>
+  </div>
+</section>
+
+<div id="projects">
+  <section class="part" data-bar="#FFFFFF" data-bar-ink="#1C1033">
+    <div class="wrap">
+      <h2>Things I have built</h2>
+      <p class="sub">Where a project was a team effort, the note says which part was mine. Select any picture to enlarge it. The screens show sample data.</p>
+      <nav class="index" aria-label="Projects">
+        <a href="#taqyeem" style="--c:#2B3990;--t:#fff">Taqyeem</a>
+        <a href="#textattack" style="--c:#1C1033;--t:#fff">Arabic TextAttack</a>
+        <a href="#kickoff" style="--c:#1D6A34;--t:#fff">Kick off</a>
+        <a href="#rumors" style="--c:#FFD3CB;--t:#3A0D10">Rumor detection</a>
+        <a href="#hacktrick" style="--c:#8FD4FF;--t:#0A2540">HackTrick 2024</a>
+        <a href="#weather" style="--c:#D8CBFF;--t:#1C1033">Weather stations</a>
+        <a href="#inventory" style="--c:#4C0027;--t:#fff">Inventory</a>
+        <a href="#mail" style="--c:#C4EFE6;--t:#08332C">Mail Server</a>
+      </nav>
+    </div>
+  </section>
+
+  <span class="anchor" id="taqyeem"></span>
+  <article class="sheet first" data-bar="#2B3990" data-bar-ink="#FFFFFF" style="--c:#2B3990;--t:#fff;--a:#FFCF45">
+    <div class="wrap">
+      <div>
+        <h3>Taqyeem</h3>
+        <p class="mine">I designed and built all of it.</p>
+        <p class="what">A register for teachers. It records absences and exams, works out marks from each teacher's own rules, and exports the finished Arabic register to PDF or Word.</p>
+        <p class="made">Flutter, Supabase, PostgreSQL, GitHub Actions. For Android and Windows.</p>
+        <div class="links"><a class="btn" href="https://taqyeemapp.pages.dev/" target="_blank" rel="noopener">Visit the Taqyeem site</a></div>
+      </div>
+      <div class="media m-taq">
+        <div class="drift" style="width:100%;height:100%;--fx:30%">
+          <button class="shot reg" style="position:absolute" type="button"><img src="images/taqyeem-register.webp" width="1000" height="1591" loading="lazy" alt="Printed Arabic marks register exported from Taqyeem"></button>
+        </div>
+        <div class="drift win" style="--fy:22%"><button class="shot window" type="button"><img src="images/taqyeem-desktop.webp" width="1600" height="867" loading="lazy" alt="Taqyeem on Windows, showing a week of attendance and exam marks for one class"></button></div>
+        <div class="drift ph" style="--fy:60%"><button class="shot phone" type="button"><img src="images/taqyeem-export.webp" width="540" height="1161" loading="lazy" alt="Taqyeem on a phone, choosing classes and weeks to export"></button></div>
+      </div>
+    </div>
+  </article>
+
+  <span class="anchor" id="textattack"></span>
+  <article class="sheet" data-bar="#1C1033" data-bar-ink="#FFFFFF" style="--c:#1C1033;--t:#fff;--a:#C9B6FF">
+    <div class="wrap">
+      <div>
+        <h3>Attacking Arabic language models</h3>
+        <p class="mine">Research internship, 2023.</p>
+        <p class="what">TextAttack is an open-source tool that tests a language model by swapping words until the model changes its answer. Its masked-word swaps only accepted Latin letters. I adapted it to Arabic, with replacement words suggested by MARBERT, an Arabic language model.</p>
+        <p class="made">Python, TextAttack, MARBERT, genetic algorithms</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/AbdelrahmanElsayed2024/TextAttack/commit/eaafd430" target="_blank" rel="noopener">See the change</a>
+          <a class="btn" href="https://github.com/AbdelrahmanElsayed2024/TextAttack" target="_blank" rel="noopener">My version of TextAttack</a>
+          <a class="btn" href="https://huggingface.co/UBC-NLP/MARBERT" target="_blank" rel="noopener">About MARBERT</a>
+        </div>
+      </div>
+      <div class="media" data-once>
+        <div class="diff drift" style="--fy:18%">
+          <p>Accept Arabic letters instead of Latin ones</p>
+          <del><code>and re.search("[a-zA-Z]", word)</code></del>
+          <ins><code>and re.search("[\u0600-\u06FF]", word)</code></ins>
+          <p>Let an Arabic model suggest the new words</p>
+          <del><code>transformation = WordSwapEmbedding(max_candidates=8)</code></del>
+          <ins class="late"><code>transformation = WordSwapMaskedLM(method="bert-attack", max_candidates=8, masked_language_model="UBC-NLP/MARBERT")</code></ins>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <span class="anchor" id="kickoff"></span>
+  <article class="sheet" data-bar="#1D6A34" data-bar-ink="#FFFFFF" style="--c:#1D6A34;--t:#fff;--a:#BDF5C8">
+    <div class="wrap">
+      <div>
+        <h3>Kick off</h3>
+        <p class="mine">University project. I led the frontend team.</p>
+        <p class="what">Players find a football court nearby, book it and follow its news. Owners get their own side of the app, in Arabic, to manage courts, bookings and announcements.</p>
+        <p class="made">Flutter, Dart, Spring Boot</p>
+        <div class="links"><a class="btn" href="https://github.com/zeyadzidan/Kickoff" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <div class="media fan">
+        <div class="drift" style="--fy:26%;--fr:-5deg"><button class="shot phone" type="button"><img src="images/kickoff-player.webp" width="540" height="1108" loading="lazy" alt="Kick off player view, searching for a court by distance and rating"></button></div>
+        <div class="drift" style="--fy:46%;--fr:-2deg"><button class="shot phone" type="button"><img src="images/kickoff-feed.webp" width="540" height="1108" loading="lazy" alt="Kick off news feed with announcements from two courts"></button></div>
+        <div class="drift" style="--fy:34%;--fr:2deg"><button class="shot phone" type="button"><img src="images/kickoff-booking.webp" width="540" height="1108" loading="lazy" alt="Kick off owner view, listing the day's bookings for one court"></button></div>
+        <div class="drift" style="--fy:58%;--fr:5deg"><button class="shot phone" type="button"><img src="images/kickoff-owner.webp" width="540" height="1108" loading="lazy" alt="Kick off owner profile with rating, address and courts"></button></div>
+      </div>
+    </div>
+  </article>
+
+  <span class="anchor" id="rumors"></span>
+  <article class="sheet" data-bar="#FFD3CB" data-bar-ink="#3A0D10" style="--c:#FFD3CB;--t:#3A0D10;--a:#9C1F14">
+    <div class="wrap">
+      <div>
+        <h3>News Feed Rumor Detection</h3>
+        <p class="mine">Graduation project. My part: features of the web app, and the layer that connects it to the model.</p>
+        <p class="what">Paste an article and see how likely it is to be a rumor. The team collected trusted news, generated fake rumors with Llama 3, and trained a RoBERTa classifier on both.</p>
+        <p class="made">React, TypeScript, Python, RoBERTa, Llama 3</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/News-Feed-Rumor-Detector/NFRD" target="_blank" rel="noopener">See the code</a>
+          <a class="btn" href="https://github.com/News-Feed-Rumor-Detector/Chrome-Extension" target="_blank" rel="noopener">Chrome extension</a>
+        </div>
+      </div>
+      <div class="media"><div class="m-rumor drift" style="--fy:24%;--fr:3deg"><button class="shot window" type="button"><img src="images/rumor-detector.webp" width="1100" height="1000" loading="lazy" alt="The rumor detector web app with a sample sentence and a bar showing how real or false it looks"></button></div></div>
+    </div>
+  </article>
+
+  <span class="anchor" id="hacktrick"></span>
+  <article class="sheet" data-bar="#8FD4FF" data-bar-ink="#0A2540" style="--c:#8FD4FF;--t:#0A2540;--a:#0A3F86">
+    <div class="wrap">
+      <div>
+        <h3>Dell HackTrick 2024</h3>
+        <p class="mine">Third place, with my team.</p>
+        <p class="what">A hackathon of AI and security challenges. Our code counted objects in photos, restored damaged images, forecast visitor numbers and read messages hidden inside pictures.</p>
+        <p class="made">Python, PyTorch, OpenCV, scikit-learn, Pandas</p>
+        <div class="links"><a class="btn" href="https://github.com/abdelrahman-gad-alex/HackTrick24" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <div class="media" data-once>
+        <svg class="drift" style="--fy:16%" viewBox="0 0 760 560" role="img" aria-label="Drawing of one challenge: two cats on a sofa, each outlined and labelled, answering how many cats are in the picture">
+          <rect width="760" height="560" rx="22" fill="#0A2540"/>
+          <text x="36" y="58" fill="#fff" font-family="Archivo, sans-serif" font-size="27" font-weight="700">How many cats are in the picture?</text>
+          <g transform="translate(36 88)">
+            <rect width="688" height="372" rx="14" fill="#F7B7A3"/>
+            <path d="M0 214h688v144a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#D9573F"/>
+            <rect x="24" y="112" width="640" height="150" rx="40" fill="#E8705A"/>
+            <rect x="24" y="226" width="640" height="82" rx="26" fill="#C9482F"/>
+            <path d="M344 130v92" stroke="#C9482F" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#3B3350"><ellipse cx="190" cy="204" rx="92" ry="44"/><circle cx="110" cy="190" r="34"/><path d="m82 172 4-34 24 20zM112 158l26-18 2 34z"/><path d="M276 206c46 4 48-44 22-54" fill="none" stroke="#3B3350" stroke-width="16" stroke-linecap="round"/></g>
+            <path d="M94 192q7 6 14 0M116 192q7 6 14 0" fill="none" stroke="#F7B7A3" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#FFF3E2"><ellipse cx="492" cy="206" rx="98" ry="42"/><circle cx="578" cy="186" r="35"/><path d="m550 166 2-34 26 18zM580 152l26-20 6 34z"/><path d="M402 210c-44 8-52-34-30-48" fill="none" stroke="#FFF3E2" stroke-width="16" stroke-linecap="round"/></g>
+            <path d="M562 188q7 6 14 0M584 188q7 6 14 0" fill="none" stroke="#3B3350" stroke-width="3" stroke-linecap="round"/>
+            <path d="M448 172q14 12 4 30M486 168q14 14 4 34" fill="none" stroke="#F0B36A" stroke-width="10" stroke-linecap="round"/>
+            <rect x="318" y="268" width="66" height="20" rx="8" fill="#22303F" transform="rotate(-8 350 278)"/>
+            <rect class="box" pathLength="1" x="64" y="124" width="258" height="136" rx="6" fill="none" stroke="#FFE14D" stroke-width="5"/>
+            <rect class="box b2" pathLength="1" x="354" y="120" width="272" height="140" rx="6" fill="none" stroke="#FFE14D" stroke-width="5"/>
+            <g class="tag"><rect x="64" y="92" width="62" height="32" rx="6" fill="#FFE14D"/><text x="95" y="115" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="#0A2540">cat</text></g>
+            <g class="tag b2"><rect x="354" y="88" width="62" height="32" rx="6" fill="#FFE14D"/><text x="385" y="111" text-anchor="middle" font-family="Archivo, sans-serif" font-size="19" font-weight="700" fill="#0A2540">cat</text></g>
+          </g>
+          <g class="tag b3"><text x="36" y="516" fill="#FFE14D" font-family="Archivo, sans-serif" font-size="30" font-weight="800">The answer is 2.</text></g>
+        </svg>
+        <p class="note">A drawing of one challenge, not a contest image.</p>
+      </div>
+    </div>
+  </article>
+
+  <span class="anchor" id="weather"></span>
+  <article class="sheet" data-bar="#D8CBFF" data-bar-ink="#1C1033" style="--c:#D8CBFF;--t:#1C1033;--a:#4A21B8">
+    <div class="wrap">
+      <div>
+        <h3>Weather Stations Monitoring</h3>
+        <p class="mine">University team project.</p>
+        <p class="what">Stations send readings all day. Kafka carries them to a base station, which archives everything and always knows each station's latest reading. The archive feeds a search index and its dashboards.</p>
+        <p class="made">Java, Kafka, Parquet, Bitcask, ElasticSearch, Kibana, Docker Compose</p>
+        <div class="links"><a class="btn" href="https://github.com/Deffo0/Weather-Stations-Monitoring-System" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <div class="media">
+        <svg id="flow" class="drift" style="--fy:16%" viewBox="0 0 760 500" role="img" aria-label="Diagram: weather stations send readings to Kafka, then to the base station. The base station writes to Bitcask for latest readings and Parquet for the archive. Parquet feeds ElasticSearch and Kibana.">
+          <g fill="none" stroke="#1C1033" stroke-width="3" opacity=".45">
+            <path id="f1" d="M62 70C130 70 130 210 200 210"/><path id="f2" d="M62 163C130 163 130 210 200 210"/><path id="f3" d="M62 257C130 257 130 210 200 210"/><path id="f4" d="M62 350C130 350 130 210 200 210"/>
+            <path id="f5" d="M300 210h70"/><path id="f6" d="M500 210C545 210 530 90 580 90"/><path id="f7" d="M500 210C545 210 530 250 580 250"/><path id="f8" d="M655 282v48"/><path id="f9" d="M655 394v34"/>
+          </g>
+          <g fill="#4A21B8"><circle cx="46" cy="70" r="20"/><circle cx="46" cy="163" r="20"/><circle cx="46" cy="257" r="20"/><circle cx="46" cy="350" r="20"/></g>
+          <g fill="#1C1033"><rect x="200" y="172" width="100" height="76" rx="12"/><rect x="370" y="160" width="130" height="100" rx="12"/><rect x="580" y="58" width="150" height="64" rx="12"/><rect x="580" y="218" width="150" height="64" rx="12"/><rect x="580" y="330" width="150" height="64" rx="12"/><rect x="580" y="428" width="150" height="64" rx="12" fill="#4A21B8"/></g>
+          <g fill="#fff" font-family="Archivo, sans-serif" font-weight="700" font-size="20" text-anchor="middle"><text x="250" y="217">Kafka</text><text x="435" y="205">Base</text><text x="435" y="229">station</text><text x="655" y="97">Bitcask</text><text x="655" y="257">Parquet</text><text x="655" y="369">ElasticSearch</text><text x="655" y="467">Kibana</text></g>
+          <g fill="#1C1033" font-family="Archivo, sans-serif" font-size="17" font-weight="600"><text x="24" y="410">Stations</text><text x="580" y="44">Latest readings</text><text x="580" y="204">Full archive</text></g>
+          <g id="dots" fill="#FF5A36"></g>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <span class="anchor" id="inventory"></span>
+  <article class="sheet" data-bar="#4C0027" data-bar-ink="#FFFFFF" style="--c:#4C0027;--t:#fff;--a:#FFB3D2">
+    <div class="wrap">
+      <div>
+        <h3>Inventory Management App</h3>
+        <p class="mine">A stock-taking app in Arabic and English.</p>
+        <p class="what">Staff pick a category, count each product, attach a photo, and find every past count in the history. Each release is built and published automatically.</p>
+        <p class="made">Flutter, Provider, GoRouter, REST APIs, GitHub Actions</p>
+        <p class="note">The code for this one is private.</p>
+      </div>
+      <div class="media"><div class="solo drift" style="--fy:30%;--fr:6deg"><button class="shot phone" type="button"><img src="images/inventory.webp" width="540" height="1108" loading="lazy" alt="Inventory app home screen in Arabic with product categories"></button></div></div>
+    </div>
+  </article>
+
+  <span class="anchor" id="mail"></span>
+  <article class="sheet" data-bar="#C4EFE6" data-bar-ink="#08332C" style="--c:#C4EFE6;--t:#08332C;--a:#0B5E50">
+    <div class="wrap">
+      <div>
+        <h3>Mail Server</h3>
+        <p class="mine">University team project. I built most of the Angular client.</p>
+        <p class="what">A working mail app: inbox, compose, reply, drafts, contacts, custom folders, and attachments with image previews. I also worked on request handling and mail filtering in the backend.</p>
+        <p class="made">Angular, TypeScript, RxJS, Spring Boot</p>
+        <div class="links"><a class="btn" href="https://github.com/abdelrahman-gad-alex/Email-Server" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <div class="media"><div class="drift" style="--fx:18%"><button class="shot window" type="button"><img src="images/mail-server.webp" width="1600" height="875" loading="lazy" alt="Mail Server inbox with folders on the left and a table of messages"></button></div></div>
+    </div>
+  </article>
+</div>
+
+<section class="part" id="stack" data-bar="#FFFFFF" data-bar-ink="#1C1033">
+  <div class="wrap" id="journey">
+    <h2>Follow one booking through the stack</h2>
+    <p class="sub">Most products have four layers. I have shipped work in all of them, so a feature doesn't wait at a handoff.</p>
+    <div class="run"><button class="btn solid" id="book" type="button">Book a court</button><output id="status" aria-live="polite"></output></div>
+    <div class="track">
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <ol class="layers">
+        <li><h3>Screen</h3><p class="do">The app checks the form and sends the booking.</p><p class="made">Flutter, Dart, BLoC, Angular, React, TypeScript</p></li>
+        <li><h3>API</h3><p class="do">A service confirms who is asking, and that the slot is free.</p><p class="made">Java, Spring Boot, Spring Security, JUnit, Cucumber, Stripe Connect</p></li>
+        <li><h3>Data</h3><p class="do">The booking is saved and the slot closes.</p><p class="made">PostgreSQL, MySQL, Hibernate, Kafka, ElasticSearch, Firebase</p></li>
+        <li><h3>Production</h3><p class="do">Monitoring records the request, and alerts someone if it fails.</p><p class="made">Kubernetes, Docker, GitHub Actions, Prometheus, Grafana</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="work" data-bar="#FFFFFF" data-bar-ink="#1C1033" style="padding-top:0">
+  <div class="wrap">
+    <h2>Where I have worked</h2>
+    <div class="jobs">
+      <article class="job">
+        <p class="when">2026 to now</p>
+        <div>
+          <h3>Flutter Developer</h3>
+          <p class="at"><a href="https://zad-technology.com" target="_blank" rel="noopener">ZAD Technology</a>, full-time</p>
+          <ul class="did">
+            <li>Develop a teaching platform with one app for teachers and one for students, on Android, iOS and Windows.</li>
+            <li>Shipped attendance and behaviour tracking tied to live classes, practice screens and interactive score breakdowns, with BLoC and Clean Architecture on REST APIs and Firebase.</li>
+            <li>Cover features with unit tests, publish the store releases, and deliver in Scrum sprints through reviewed pull requests.</li>
+          </ul>
+          <div class="stores">
+            <div><strong>i-Assistant</strong><span>For teachers</span><p><a href="https://apps.apple.com/us/app/i-assistant/id6642672780" target="_blank" rel="noopener" aria-label="i-Assistant on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zad.theAssistant" target="_blank" rel="noopener" aria-label="i-Assistant on Google Play">Google Play</a></p></div>
+            <div><strong>Smart Minds</strong><span>For students</span><p><a href="https://apps.apple.com/us/app/smart-minds/id6642673794" target="_blank" rel="noopener" aria-label="Smart Minds on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zad.smartMinds" target="_blank" rel="noopener" aria-label="Smart Minds on Google Play">Google Play</a></p></div>
+          </div>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2024 to 2026</p>
+        <div>
+          <h3>Software Developer</h3>
+          <p class="at"><a href="https://nurishpro.com" target="_blank" rel="noopener">Nurish Pro</a>, remote. Backend, Flutter and DevOps</p>
+          <ul class="did">
+            <li>Led backend development of Spring Boot microservices, designing the REST APIs and database schemas behind a Flutter app and an Angular web platform, tested with JUnit and Cucumber.</li>
+            <li>Integrated Stripe Connect payments with webhooks, and Google, iCloud and Outlook calendars.</li>
+            <li>Took over the infrastructure: CI/CD pipelines, Kubernetes clusters on DigitalOcean, Prometheus alerts to Slack and email, and Grafana dashboards for every service.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2025 to 2026</p>
+        <div>
+          <h3>Software Developer</h3>
+          <p class="at">Military service, full-time</p>
+          <ul class="did">
+            <li>Built a soldier management system alone, in Python and PyQt5, for computers with no internet access.</li>
+            <li>It covers duty scheduling, leave, records and transfers, and generates every official document automatically.</li>
+            <li>Designed for staff with little computer experience.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2023 to 2025</p>
+        <div>
+          <h3>Teaching, research and internships</h3>
+          <ul class="did plain">
+            <li>Teaching Assistant for Programming II at <a href="https://alexu.edu.eg/" target="_blank" rel="noopener">Alexandria University</a>, leading weekly object-oriented programming tutorials. <span>2024 to 2025</span></li>
+            <li>Programming Instructor with the Digital Egypt Cubs Initiative, teaching grades 7 to 12. <span>2024</span></li>
+            <li>Back-end Developer Intern at Inova: Ruby on Rails training, then tasks on client projects. <span>2024</span></li>
+            <li>Research Assistant Intern at the <a href="https://srtacity.sci.eg/en" target="_blank" rel="noopener">City of Scientific Research and Technological Applications</a>, studying attacks on Arabic language models and contributing to a paper. <span>2023</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="github" data-bar="#F3EFFA" data-bar-ink="#1C1033">
+  <div class="wrap">
+    <h2>Smaller things, in the open</h2>
+    <p class="sub">Public repositories on my GitHub, from 2021 to 2024. Each one opens the code.</p>
+    <div class="repos">
+      <a href="https://github.com/AbdelrahmanElsayed2024/TaskManager" target="_blank" rel="noopener">
+        <span class="pic tall" style="--c:#4FA8F2"><img src="images/task-manager.webp" width="540" height="1108" loading="lazy" alt="Task Manager list with colour-coded tasks"></span>
+        <h3>Task Manager</h3><p>Keeps tasks on the phone, charts their status, and reminds you about due and overdue work even when the app is closed.</p><p class="made">Flutter, Hive, WorkManager, GitHub Actions</p></a>
+      <a href="https://github.com/AbdelrahmanElsayed2024/DinoGame" target="_blank" rel="noopener">
+        <span class="pic"><img src="images/dino-game.webp" width="1000" height="556" loading="lazy" alt="Dino Game, a dinosaur running towards a tree"></span>
+        <h3>Dino Game</h3><p>An endless runner, built to learn how games fit into Flutter.</p><p class="made">Flutter, Flame</p></a>
+      <a href="https://github.com/AbdelrahmanElsayed2024/Connect-4" target="_blank" rel="noopener">
+        <span class="pic" style="--pos:50% 100%"><img src="images/connect-4.webp" width="800" height="685" loading="lazy" alt="Connect 4 board in the middle of a game"></span>
+        <h3>Connect 4</h3><p>Play against a computer that looks ahead with minimax and alpha-beta pruning. Built with classmates for an AI course.</p><p class="made">Python, Tkinter</p></a>
+      <a href="https://github.com/AbdelrahmanElsayed2024/Milionaire" target="_blank" rel="noopener">
+        <span class="pic"><img src="images/millionaire.webp" width="1100" height="619" loading="lazy" alt="Quiz game with an Arabic question and four answers"></span>
+        <h3>Millionaire</h3><p>An Arabic quiz game for the web, also packaged as a Windows desktop app.</p><p class="made">Angular, TypeScript, Electron</p></a>
+      <a href="https://github.com/AbdelrahmanElsayed2024/Function-Plotter" target="_blank" rel="noopener">
+        <span class="pic" style="--pos:60% 40%"><img src="images/function-plotter.webp" width="1100" height="690" loading="lazy" alt="Function Plotter showing a parabola"></span>
+        <h3>Function Plotter</h3><p>Plots one or more functions over a range you choose, with input checks and its own tests.</p><p class="made">Python, PySide2, NumPy, Matplotlib</p></a>
+      <a href="https://github.com/AbdelrahmanElsayed2024/The-Safe-Code" target="_blank" rel="noopener">
+        <span class="pic" style="--c:#12251A"><pre aria-hidden="true">The safe code!!!
+The Game rules:-
+1-The safe code consists of 4 digits
+2-You have 10 tries to guess it
+3-You have to enter 4 digits every try
+4-if you have a correct digit but in
+  wrong place you will get -
+5-if you have a correct digit in its
+  correct place you will get =
+Have Fun ;)
+1234
+-
+4711
+--
+1029
+=</pre></span>
+        <h3>The Safe Code</h3><p>Crack a four-digit code in ten tries, with a hint after each guess. One of the first programs I published.</p><p class="made">C++</p></a>
+    </div>
+    <p class="more"><a href="https://github.com/AbdelrahmanElsayed2024" target="_blank" rel="noopener">See all my repositories on GitHub</a></p>
+  </div>
+</section>
+
+<section class="part" id="background" data-bar="#FFFFFF" data-bar-ink="#1C1033">
+  <div class="wrap">
+    <h2>Background</h2>
+    <div class="two">
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li><span>M.Sc. studies, Computer and Systems Engineering</span><span>2025 to now</span><small>Alexandria University. Natural Language Processing, Advanced NLP, Reinforcement Learning, Blockchain Systems, Computational Learning Theory.</small></li>
+          <li><span>B.Sc. in Computer and Systems Engineering</span><span>2019 to 2024</span><small>Alexandria University. Data Structures, Algorithms, Data-Intensive Applications, Operating Systems, Networks, Computer Vision.</small></li>
+        </ul>
+        <h3>Volunteering</h3>
+        <ul>
+          <li><span>Head of Media and Marketing Committee</span><span>2023 to 2024</span><small>ACM Alexandria Student Chapter</small></li>
+          <li><span>Member, Organizing Committee</span><span>2020 to 2022</span><small>ACM Alexandria Student Chapter</small></li>
+          <li><span>Media team member, then Head of Media</span><span>2015 to 2019</span><small>Department of Talented and Smart Learning</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Awards</h3>
+        <ul>
+          <li><span>Dell HackTrick 2024, security and AI</span><span class="place">3rd</span></li>
+          <li><span>Mind Booster 2023, IQ competition</span><span class="place">1st</span></li>
+          <li><span>Mind Booster 2024, IQ competition</span><span class="place">2nd</span></li>
+          <li><span>Triangelz Job Fair IQ Competition 2024</span><span class="place">2nd</span></li>
+          <li><span>Eventum Job Fair IQ Competition 2024</span><span class="place">2nd</span></li>
+          <li><span>Triangelz Job Fair IQ Competition 2023</span><span class="place">3rd</span></li>
+        </ul>
+        <h3>Also useful to know</h3>
+        <dl>
+          <dt>Languages I write</dt><dd>Java, Python, Dart, TypeScript, JavaScript, SQL, C/C++</dd>
+          <dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, Llama 3 with Ollama</dd>
+          <dt>How I work</dt><dd>Clean Architecture, unit tests, code review, Scrum</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact" data-bar="#FFC02E" data-bar-ink="#1C1033">
+  <div class="wrap">
+    <h2>Have something that needs building?</h2>
+    <a class="mail" href="mailto:abdelrahman.elsayed2024@gmail.com">abdelrahman.elsayed2024@gmail.com</a>
+    <div class="actions">
+      <a class="btn solid" href="mailto:abdelrahman.elsayed2024@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdelrahman-elsayed79" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/AbdelrahmanElsayed2024" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="fine"><span>Abdelrahman Elsayed, Alexandria, Egypt</span><span>Open to remote roles and relocation</span></div>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Enlarged picture"><img alt=""><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<script>
+(function () {
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('.bar'), theme = document.querySelector('meta[name=theme-color]');
+  var grounds = [].slice.call(document.querySelectorAll('[data-bar]'));
+  var links = [].slice.call(document.querySelectorAll('.bar li a'));
+  var marks = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var wall = document.querySelector('.wall'), now = null, ticking = false;
+
+  // Bar colour and current link follow the scroll position.
+  function follow() {
+    ticking = false;
+    var g = grounds[0], cur = -1;
+    grounds.forEach(function (el) { if (el.getBoundingClientRect().top <= 40) g = el; });
+    marks.forEach(function (el, i) { if (el.getBoundingClientRect().top <= innerHeight * .4) cur = i; });
+    if (g !== now) {
+      now = g;
+      bar.style.setProperty('--bar', g.dataset.bar); bar.style.setProperty('--bar-ink', g.dataset.barInk);
+      theme.content = g.dataset.bar;
+    }
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (!still && scrollY < innerHeight) wall.style.setProperty('--s', (scrollY / 130).toFixed(2));
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
+  addEventListener('resize', follow);
+  follow();
+
+  // The hero devices lean gently with the pointer.
+  if (!still && matchMedia('(hover: hover)').matches) {
+    document.querySelector('.hero').addEventListener('pointermove', function (e) {
+      wall.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+      wall.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+    });
+  }
+
+  // Drawings play once, when first seen.
+  var once = document.querySelectorAll('[data-once]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { threshold: .45 });
+    once.forEach(function (el) { io.observe(el); });
+  } else once.forEach(function (el) { el.classList.add('seen'); });
+
+  // Readings travelling through the weather pipeline.
+  if (!still) {
+    var ns = 'http://www.w3.org/2000/svg', dots = document.getElementById('dots');
+    [['f1', 2.2, 0], ['f2', 2, .7], ['f3', 2.1, 1.3], ['f4', 2.4, .4], ['f5', 1, 0], ['f5', 1, .5], ['f6', 1.7, .3], ['f7', 1.6, .9], ['f8', 1.3, .2], ['f9', 1.2, .6]].forEach(function (d) {
+      var c = document.createElementNS(ns, 'circle'), m = document.createElementNS(ns, 'animateMotion'), p = document.createElementNS(ns, 'mpath');
+      c.setAttribute('r', 7); m.setAttribute('dur', d[1] + 's'); m.setAttribute('begin', '-' + d[2] + 's'); m.setAttribute('repeatCount', 'indefinite');
+      p.setAttribute('href', '#' + d[0]); m.appendChild(p); c.appendChild(m); dots.appendChild(c);
+    });
+  }
+
+  // One booking, four layers.
+  var j = document.getElementById('journey'), steps = [].slice.call(j.querySelectorAll('.layers li')), rail = j.querySelector('.rail'), out = document.getElementById('status'), timers = [];
+  var say = ['Sending the booking', 'Checking the slot', 'Saving it', 'Booked'];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    j.classList.add('running'); steps.forEach(function (s) { s.classList.remove('on'); }); rail.style.setProperty('--p', 0);
+    steps.forEach(function (s, i) {
+      timers.push(setTimeout(function () { s.classList.add('on'); out.textContent = say[i]; rail.style.setProperty('--p', i === 3 ? 1 : (i + .5) / 4 + .12); }, 200 + i * 950));
+    });
+    timers.push(setTimeout(function () { j.classList.remove('running'); }, 200 + 4 * 950));
+  }
+  document.getElementById('book').addEventListener('click', play);
+
+  // Pictures enlarge from where they sit.
+  var box = document.getElementById('zoom'), big = box.querySelector('img'), from = null;
+  function swap(change, a, b) {
+    if (still || !document.startViewTransition) return change();
+    a.style.viewTransitionName = 'shot';
+    var t = document.startViewTransition(function () { a.style.viewTransitionName = ''; change(); b.style.viewTransitionName = 'shot'; });
+    t.finished.finally(function () { b.style.viewTransitionName = ''; });
+  }
+  document.querySelectorAll('button.shot').forEach(function (b) {
+    b.addEventListener('click', function () { from = b.querySelector('img'); big.src = from.currentSrc || from.src; big.alt = from.alt; swap(function () { box.showModal(); }, from, big); });
+  });
+  function shut() { if (box.open) swap(function () { box.close(); }, big, from); }
+  box.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+  box.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); shut(); });
+  box.addEventListener('click', function (e) { if (e.target === box) shut(); });
+})();
+</script>
+</body>
+</html>
